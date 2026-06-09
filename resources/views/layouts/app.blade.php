@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restoran @yield('title')</title>
+    <title>Restoran Restourant vi'e</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -200,7 +200,7 @@
 <div id="sidebar">
     <div class="brand">
         <i class="bi bi-shop text-success fs-4"></i>
-        <span class="brand-text">Restoran App</span>
+        <span class="brand-text">BilaBite</span>
     </div>
 
     <div class="mt-2">
@@ -220,19 +220,28 @@
             <span class="nav-label">Menu</span>
         </a>
 
-        <a href="{{ route('customers.index') }}"
-           data-title="Customer"
-           class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}">
+        <a href="{{ route('users.index') }}"
+           data-title="User"
+           class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
             <i class="bi bi-people"></i>
-            <span class="nav-label">Customer</span>
+            <span class="nav-label">Pengguna</span>
         </a>
 
         <a href="{{ route('orders.index') }}"
            data-title="Order"
            class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}">
             <i class="bi bi-bag"></i>
-            <span class="nav-label">Order</span>
+            <span class="nav-label">Pesanan</span>
         </a>
+    </div>
+
+    <div class="mt-auto p-3">
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn btn-danger w-100">
+                <i class="bi bi-box-arrow-left"></i> Logout
+            </button>
+        </form>
     </div>
 </div>
 
@@ -242,7 +251,7 @@
         <i class="bi bi-list"></i>
     </button>
     <span class="fw-semibold text-muted">
-        🍽️ Selamat Datang di Restoran App
+        🍽️ Selamat Datang di BilaBite! 
     </span>
 </div>
 

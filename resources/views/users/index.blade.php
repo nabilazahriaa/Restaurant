@@ -1,14 +1,14 @@
-@extends('layouts.app')
+@extends($layout ?? 'layouts.app')
 @section('title', '| Customer')
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h4 class="mb-0 fw-bold">Daftar Customer</h4>
-        <small class="text-muted">Kelola semua data customer</small>
+        <h4 class="mb-0 fw-bold">Daftar Pengguna</h4>
+        <small class="text-muted">Kelola semua data pengguna</small>
     </div>
-    <a href="{{ route('customers.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-circle"></i> Tambah Customer
+    <a href="{{ route('users.create') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Tambah pengguna
     </a>
 </div>
 
@@ -20,8 +20,8 @@
                     <i class="bi bi-people text-success fs-4"></i>
                 </div>
                 <div>
-                    <div class="text-muted small">Total Customer</div>
-                    <div class="fw-bold fs-5">{{ $customers->count() }}</div>
+                    <div class="text-muted small">Total Pengguna</div>
+                    <div class="fw-bold fs-5">{{ $users->count() }}</div>
                 </div>
             </div>
         </div>
@@ -42,7 +42,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($customers as $index => $customer)
+                @forelse($users as $index => $user)
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td>
@@ -51,21 +51,21 @@
                                         align-items-center justify-content-center"
                                  style="width:35px;height:35px">
                                 <span class="text-primary fw-bold">
-                                    {{ strtoupper(substr($customer->name, 0, 1)) }}
+                                    {{ strtoupper(substr($user->name, 0, 1)) }}
                                 </span>
                             </div>
-                            <span class="fw-semibold">{{ $customer->name }}</span>
+                            <span class="fw-semibold">{{ $user->name }}</span>
                         </div>
                     </td>
-                    <td>{{ $customer->phone ?? '-' }}</td>
-                    <td>{{ $customer->email ?? '-' }}</td>
-                    <td class="text-muted">{{ Str::limit($customer->address, 30) ?? '-' }}</td>
+                    <td>{{ $user->phone ?? '-' }}</td>
+                    <td>{{ $user->email ?? '-' }}</td>
+                    <td class="text-muted">{{ Str::limit($user->address, 30) ?? '-' }}</td>
                     <td>
-                        <a href="{{ route('customers.edit', $customer->id) }}"
+                        <a href="{{ route('users.edit', $user->id) }}"
                            class="btn btn-warning btn-sm">
                             <i class="bi bi-pencil"></i>
                         </a>
-                        <form action="{{ route('customers.destroy', $customer->id) }}"
+                        <form action="{{ route('users.destroy', $user->id) }}"
                               method="POST" class="d-inline"
                               onsubmit="return confirm('Yakin hapus?')">
                             @csrf

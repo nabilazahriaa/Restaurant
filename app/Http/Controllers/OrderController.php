@@ -6,21 +6,33 @@ use App\Models\Order;
 use App\Models\Customer;
 use App\Models\Menu;
 use App\Models\OrderDetail;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
     public function index()
     {
-        $orders = Order::with('customer')->latest()->get();
+        $orders = Order::with('user')->latest()->get();
         return view('orders.index', compact('orders'));
+    }
+
+    public function pesananSaya()
+    {
+        $orders = Order::with('orderDetails.menu')
+                    ->where('user_id', Auth::user()->id)
+                    ->latest()
+                    ->get();
+
+        return view('orders.pesanan_saya', compact('orders'));
     }
 
     public function create()
     {
-        $customers = Customer::all();
-        $menus     = Menu::with('category')->where('status', 'available')->get();
-        return view('orders.create', compact('customers', 'menus'));
+        $user   = User::all();
+        $menus  = Menu::with('category')->where('status', 'available')->get();
+        return view('orders.create', compact('user', 'menus'));
     }
 
     public function store(Request $request)
@@ -35,14 +47,14 @@ class OrderController extends Controller
             'qty.*'          => 'integer|min:1',
         ]);
 
-        // Cek customer ada di database
-        $customer = Customer::where('name', $request->customer_name)->first();
+        // Cek user ada di database
+        $customer = User::where('name', $request->customer_name)->first();
 
         if (!$customer) {
             return back()
                 ->withInput()
                 ->withErrors([
-                    'customer_name' => 'Data atas nama "' . $request->customer_name . '" tidak ditemukan!'
+                    'user_name' => 'Data atas nama "' . $request->customer_name . '" tidak ditemukan!'
                 ]);
         }
 
@@ -55,7 +67,7 @@ class OrderController extends Controller
 
         // Simpan order
         $order = Order::create([
-            'customer_id'    => $customer->id,
+            'user_id'        => $user->id,
             'order_code'     => 'ORD-' . strtoupper(uniqid()),
             'total_price'    => $totalPrice,
             'status'         => 'pending',
@@ -84,7 +96,7 @@ class OrderController extends Controller
 
     public function edit($id)
     {
-        $order = Order::with('orderDetails.menu', 'customer')->findOrFail($id);
+        $order = Order::with('orderDetails.menu', 'user')->findOrFail($id);
         return view('orders.edit', compact('order'));
     }
 

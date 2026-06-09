@@ -13,7 +13,7 @@ class CategoryController extends Controller
     public function index() {
         $categories       = Category::with('menus')->latest()->get();
         $totalMenus       = $categories->sum(function($c) {
-                                return $c->menus->count();
+                            return $c->menus->count();
                             });
         $activeCategories = $categories->filter(function($c) {
                                 return $c->menus->count() > 0;

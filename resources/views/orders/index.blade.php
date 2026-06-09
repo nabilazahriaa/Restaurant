@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends($layout ?? 'layouts.app')
 @section('title', '| Orders')
 @section('content')
 
@@ -80,6 +80,7 @@
                     <th>Total</th>
                     <th>Status</th>
                     <th>Pembayaran</th>
+                    <th>Payment Status</th>
                     <th>Payment Method</th>
                     <th>Aksi</th>
                 </tr>
