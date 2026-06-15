@@ -3,10 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Models\Customer;
+use App\Models\User;
 use App\Models\Menu;
 use App\Models\OrderDetail;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -38,7 +37,7 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'customer_name'  => 'required|string',
+            'user_name'      => 'required|string',
             'payment_method' => 'required|in:cash,transfer',
             'note'           => 'nullable|string',
             'menu_id'        => 'required|array',
@@ -48,13 +47,13 @@ class OrderController extends Controller
         ]);
 
         // Cek user ada di database
-        $customer = User::where('name', $request->customer_name)->first();
+        $user = User::where('name', $request->user_name)->first();
 
-        if (!$customer) {
+        if (!$user) {
             return back()
                 ->withInput()
                 ->withErrors([
-                    'user_name' => 'Data atas nama "' . $request->customer_name . '" tidak ditemukan!'
+                    'user_name' => 'Data atas nama "' . $request->user_name . '" tidak ditemukan!'
                 ]);
         }
 
@@ -90,8 +89,13 @@ class OrderController extends Controller
             ]);
         }
 
-        return redirect()->route('orders.index')
-                        ->with('success', 'Order berhasil dibuat!');
+        if(Auth::user()->role == 'admin') {
+            return redirect()->route('orders.index')
+                             ->with('success', 'Order berhasil dibuat!');
+        } else {
+            return redirect()->route('pesanan.saya')
+                             ->with('success', 'Order berhasil dibuat!');
+        }
     }
 
     public function edit($id)

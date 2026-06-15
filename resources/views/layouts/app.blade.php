@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restoran Restourant vi'e</title>
+    <title>BilaBite food</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -206,6 +206,13 @@
     <div class="mt-2">
         <div class="menu-section">Main Menu</div>
 
+        <a href="{{ route('auth.dashboard') }}"
+           data-title="Kategori"
+           class="nav-link {{ request()->routeIs('auth.*') ? 'active' : '' }}">
+            <i class="bi bi-house"></i>
+            <span class="nav-label">Dashboard</span>
+        </a>
+
         <a href="{{ route('categories.index') }}"
            data-title="Kategori"
            class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
@@ -238,8 +245,8 @@
     <div class="mt-auto p-3">
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="btn btn-danger w-100">
-                <i class="bi bi-box-arrow-left"></i> Logout
+            <button type="submit" class="btn btn-outline-danger w-100 rounded-3 py-2">
+                <i class="bi bi-box-arrow-left me-2"></i> Logout
             </button>
         </form>
     </div>

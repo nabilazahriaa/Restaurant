@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viel Restaurant</title>
+    <title>BilaBite food</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -131,9 +131,9 @@
     <div id="topbar">
         <a href="{{ route('menus.index') }}" class="brand">
             <i class="bi bi-shop"></i>
-            Viel restoran
+            Bilabite
         </a>
-        <div class="avatar" data-bs-toggle="offcanvas" data-bs-target="#profileoffcanvas">
+        <div class="avatar" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas">
             {{ strtoupper(substr(Auth::user()->name, 0, 1 )) }}
         </div>
     </div>
@@ -143,19 +143,19 @@
         @if(session('success')) 
             <div class="alert alert-success alert-dismissable fade show mb-4">
                 <i class="bi bi-check-circle me-2"></i> {{ session('success') }}
-                <button type="button" class="button-close" data-bs-dissmiss="alert"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
 
         @if(session('error'))
-            <div class="alert alert-danger alert-dissmissable fade show mb-4">
+            <div class="alert alert-danger alert-dismissable fade show mb-4">
                 <i class="bi bi-x-circle me-2"></i> {{ session('error') }}
-                <button type="button" class="button-close" data-bs-dissmiss="alert"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="alert alert-danger alert-dissmissable fade show mb-4">
+            <div class="alert alert-danger alert-dismissable fade show mb-4">
                 <i class="bi bi-exclamation-circle me-2"></i>
                 <ul class="mb-0 mt-1">
                     @foreach($errors->all() as $error)
@@ -193,7 +193,7 @@
         </a>
 
         <!-- Profil -->
-        <a href="{{ route('profile.index') }}" class="nav-item" data-bs-toggle="offcanvas" data-bs-target="#profileoffcanvas">
+        <a href="{{ route('profile.index') }}" class="nav-item">
             <i class="bi bi-person-circle"></i>
             <span>Profile</span>
         </a>

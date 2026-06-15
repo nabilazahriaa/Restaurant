@@ -11,7 +11,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <span class="badge bg-white text-success fw-semibold mb-2 px-3 py-2">
-                    🗂️ Restoran App
+                    🗂️ BilaBite App
                 </span>
                 <h2 class="text-white fw-bold mb-1">Daftar Kategori</h2>
                 <p class="text-white opacity-75 mb-0">

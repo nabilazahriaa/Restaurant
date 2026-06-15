@@ -1,7 +1,5 @@
 @extends($layout ?? 'layouts.app')
-
 @section('title', '| Ganti Password')
-
 @section('content')
 
 <div class="row justify-content-center">

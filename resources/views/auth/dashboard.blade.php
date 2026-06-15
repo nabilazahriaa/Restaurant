@@ -4,12 +4,33 @@
 
 @section('content')
 
-@if(auth()->user()->role === 'admin')
-    {{-- ========== DASHBOARD ADMIN ========== --}}
-    <div class="mb-4">
-        <h4 class="fw-bold">📊 Dashboard Admin</h4>
-        <p class="text-muted">Selamat datang, {{ auth()->user()->name }}!</p>
+<!-- Header Banner seperti di Menu -->
+<div class="mb-5 rounded-4 overflow-hidden"
+     style="background: linear-gradient(135deg, #1a5c38 0%, #2ecc71 100%); min-height: 160px;">
+    <div class="p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span class="badge bg-white text-success fw-semibold mb-2 px-3 py-2">
+                    📊 BilaBite App
+                </span>
+                <h2 class="text-white fw-bold mb-1">Dashboard</h2>
+                <p class="text-white opacity-75 mb-0">
+                    Selamat datang, {{ auth()->user()->name }}!
+                </p>
+            </div>
+            @if(auth()->user()->role === 'admin')
+                <a href="{{ route('menus.create') }}"
+                   class="btn fw-semibold px-4 py-2 rounded-pill shadow"
+                   style="background:white; color:#1a5c38">
+                    <i class="bi bi-plus-circle me-2"></i> Tambah Menu
+                </a>
+            @endif
+        </div>
     </div>
+</div>
+
+{{-- DASHBOARD ADMIN --}}
+@if(auth()->user()->role === 'admin')
 
     <div class="row g-4 mb-5">
         <div class="col-md-3">
@@ -86,12 +107,8 @@
         </div>
     </div>
 
+{{-- DASHBOARD PEMBELI --}}
 @else
-    {{-- ========== DASHBOARD PEMBELI ========== --}}
-    <div class="mb-4">
-        <h4 class="fw-bold">🍽️ Selamat Datang, {{ $user->name }}!</h4>
-        <p class="text-muted">Lihat aktivitas pesanan kamu di sini</p>
-    </div>
 
     <div class="row g-4 mb-5">
         <div class="col-md-4">
@@ -163,6 +180,7 @@
             @endforelse
         </div>
     </div>
+
 @endif
 
 @endsection

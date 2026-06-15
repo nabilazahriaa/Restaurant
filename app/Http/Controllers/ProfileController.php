@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
-    //halaman profile
+    //halaman profil
     public function index()
     {
         $user = auth()->user();
@@ -30,8 +30,8 @@ class ProfileController extends Controller
 
         $request->validate([
             'name'      => 'required|string|max:255',
-            'email'     => 'required|email|unique:users, email' . $user->id,
-            'phone'     => 'required|string|max:15',
+            'email'     => 'required|email|unique:users,email,' . $user->id,
+            'phone'     => 'nullable|string|max:15',
             'address'   => 'nullable|string',
         ]);
 

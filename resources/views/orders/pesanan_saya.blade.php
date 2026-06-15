@@ -1,7 +1,5 @@
 @extends($layout ?? 'layouts.user')
-
 @section('title', '| Pesanan Saya')
-
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -19,10 +17,10 @@
                     <div>
                         <strong class="text-primary">{{ $order->order_code }}</strong>
                         <span class="badge 
-                            {{ $order->status == 'pending' ? 'bg-warning text-dark' : '' }}
-                            {{ $order->status == 'process' ? 'bg-info text-dark' : '' }}
-                            {{ $order->status == 'done' ? 'bg-success' : '' }}
-                            {{ $order->status == 'cancelled' ? 'bg-danger' : '' }}
+                            {{ $order->status == 'pending'   ? 'bg-warning text-dark' : '' }}
+                            {{ $order->status == 'process'   ? 'bg-info text-dark'    : '' }}
+                            {{ $order->status == 'done'      ? 'bg-success'           : '' }}
+                            {{ $order->status == 'cancelled' ? 'bg-danger'            : '' }}
                             ms-2">
                             {{ ucfirst($order->status) }}
                         </span>
@@ -38,10 +36,8 @@
                         <div>
                             @if($order->payment_method == 'cash')
                                 💵 Cash
-                            @elseif($order->payment_method == 'transfer')
+                            @else($order->payment_method == 'transfer')
                                 🏦 Transfer
-                            @else
-                                📱 QRIS
                             @endif
                         </div>
                     </div>
@@ -51,6 +47,24 @@
                             {{ $order->payment_status == 'paid' ? 'Lunas' : 'Belum Dibayar' }}
                         </span>
                     </div>
+                    @if($order->payment_method == 'transfer' && $order->payment_status == 'unpaid')
+                        <div class="col-md-12 mt-3">
+                            <div class="alert alert-info">
+                                <i class="bi bi-bank"></i>
+                                <strong>Informasi pembayaran transfer :</strong><br>
+                                        Transfer ke rekening berikut :<br>
+                                <strong>Bank BCA: 123-456-7890</strong><br>
+                                a.n <strong>BilaBite food</strong>
+                                <hr>
+                                <i class="bi bi-whatsapp"></i>
+                                <strong>Konfirmasi pembayaran :</strong><br>
+                                        Setelah transfer, konfirmasi ke whatsapp : <br>
+                                <a href="https://wa.me/6287717265949?text=Halo%20saya%20sudah%20transfer%20untuk%20pesanan%20{{ $order->order_code}}" target="_blank" class="btn btn-success btn-sm mt-2">
+                                    <i class="bi bi-whatsapp"></i> 0877-1726-5949
+                                </a>
+                            </div>
+                        </div>
+                    @endif
                     <div class="col-md-4 text-md-end">
                         <div class="text-muted small">Total Pesanan</div>
                         <div class="fw-bold fs-5 text-success">

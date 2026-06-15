@@ -14,7 +14,7 @@ class MenuController extends Controller
     public function index()
     {
         $menus      = Menu::with('category')->latest()->get();
-        $categories = \App\Models\Category::all(); // ← tambah ini
+        $categories = \App\Models\Category::all();
 
         return view('menus.index', compact('menus', 'categories'));
     }
@@ -35,11 +35,11 @@ class MenuController extends Controller
     {
         $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name' => 'required|string|max:255',
+            'name'        => 'required|string|max:255',
             'description' => 'nullable|string',
-            'price' => 'required|integer|min:0',
-            'status' => 'required|in:available,unavailable',
-            'image' => 'nullable|image|max:2048'
+            'price'       => 'required|integer|min:0',
+            'status'      => 'required|in:available,unavailable',
+            'image'       => 'nullable|image|max:2048'
         ]);
 
         $data = $request->all();
@@ -67,7 +67,7 @@ class MenuController extends Controller
      */
     public function edit(string $id)
     {
-      $menu = Menu::findorFail($id);
+      $menu = Menu::findOrFail($id);
       $categories = Category::all();
       return view('menus.edit', compact('menu', 'categories'));
     }
@@ -81,11 +81,11 @@ class MenuController extends Controller
 
         $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name' => 'required|string|max:255',
+            'name'        => 'required|string|max:255',
             'description' => 'nullable|string',
-            'price' => 'required|integer|min:0',
-            'status' => 'required|in:available,unavailable',
-            'image' => 'nullable|image|max:2048'
+            'price'       => 'required|integer|min:0',
+            'status'      => 'required|in:available,unavailable',
+            'image'       => 'nullable|image|max:2048'
         ]);
 
         $data = $request->all();

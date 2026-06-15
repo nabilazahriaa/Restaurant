@@ -25,8 +25,8 @@
                         <div class="fw-semibold text-primary">{{ $order->order_code }}</div>
                     </div>
                     <div class="col-md-4">
-                        <small class="text-muted">Customer</small>
-                        <div class="fw-semibold">{{ $order->customer->name }}</div>
+                        <small class="text-muted">User</small>
+                        <div class="fw-semibold">{{ $order->user->name }}</div>
                     </div>
                     <div class="col-md-4">
                         <small class="text-muted">Total</small>

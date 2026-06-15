@@ -1,5 +1,5 @@
 @extends($layout ?? 'layouts.app')
-@section('title', '| Customer')
+@section('title', '| User')
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -80,7 +80,7 @@
                 <tr>
                     <td colspan="6" class="text-center py-5 text-muted">
                         <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                        Belum ada customer!
+                        Belum ada user!
                     </td>
                 </tr>
                 @endforelse

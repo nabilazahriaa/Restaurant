@@ -19,16 +19,16 @@
                 <form action="{{ route('orders.store') }}" method="POST">
                     @csrf
 
-                    <!-- Customer -->
+                    <!-- User -->
                     <div class="mb-3">
                         <label class="form-label fw-semibold">
-                            Nama Customer <span class="text-danger">*</span>
+                            Nama User <span class="text-danger">*</span>
                         </label>
-                        <input type="text" name="customer_name"
-                            class="form-control @error('customer_name') is-invalid @enderror"
-                            value="{{ old('customer_name') }}"
-                            placeholder="Ketik nama customer...">
-                        @error('customer_name')
+                        <input type="text" name="user_name"
+                            class="form-control @error('user_name') is-invalid @enderror"
+                            value="{{ old('user_name') }}"
+                            placeholder="Ketik nama user...">
+                        @error('user_name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
@@ -125,7 +125,7 @@
                             </table>
                         </div>
                     </div>
-
+                    
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn btn-primary">
                             <i class="bi bi-save me-1"></i> Simpan Order
@@ -148,7 +148,7 @@
                     <i class="bi bi-info-circle text-success"></i> Cara Order
                 </p>
                 <ol class="text-muted small ps-3">
-                    <li class="mb-2">Pilih customer dari dropdown</li>
+                    <li class="mb-2">Pilih user dari dropdown</li>
                     <li class="mb-2">Isi catatan jika perlu</li>
                     <li class="mb-2">Centang menu yang ingin dipesan</li>
                     <li class="mb-2">Isi qty untuk setiap menu</li>
@@ -167,9 +167,30 @@
                     <span>Total Menu Tersedia</span>
                     <span class="fw-bold text-dark">{{ $menus->count() }}</span>
                 </div>
-                <div class="d-flex justify-content-between text-muted small">
-                    <span>Total Customer</span>
-                    <span class="fw-bold text-dark">{{ $customers->count() }}</span>
+            </div>
+        </div>
+
+        <!-- informasi pembayaran-->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-header bg-white fw-bold border-0 pt-4">
+                <i class="bi bi-credit-card text-warning"></i> Informasi pembayaran
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex align-item-start gap-3">
+                    <div class="bg-warning bg-opacity-10 p-2 rounded">
+                        <i class="bi bi-info-circle text-warning"></i>
+                    </div>
+                    <div>
+                        <p class="small text-muted mb-0">
+                            <i class="bi bi-cash me-1"></i><strong>Cash / Tunai</strong><br>
+                            Bayar langsung saat pesanan tiba.
+                        </p>
+                        <hr>
+                        <p class="small text-muted mb-0">
+                            <i class="bi bi-bank me-1"></i><strong>Transfer bank</strong><br>
+                            Nomor rekening & whatsapp admin akan tertera setelah pesanan dibuat.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

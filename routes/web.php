@@ -31,7 +31,7 @@ Route::middleware('auth')->group(function () {
     // Admin only
     Route::middleware('resto:admin')->group(function () {
         Route::resource('categories', CategoryController::class);
-        Route::resource('menus', MenuController::class)->except(['index', 'show']);
+        Route::resource('menus', MenuController::class);
         Route::resource('users', UserController::class);
     });
 
@@ -47,5 +47,4 @@ Route::middleware('auth')->group(function () {
         Route::put('/profile/change-password', [ProfileController::class, 'changePassword'])->name('profile.update-password');
         Route::resource('orders', OrderController::class);
     });
-
 });

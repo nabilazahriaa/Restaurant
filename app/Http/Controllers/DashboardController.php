@@ -28,7 +28,7 @@ class DashboardController extends Controller
                 ->limit(7)
                 ->get();
 
-            return view('dashboard', compact('totalMenu', 'totalUser', 'totalOrder', 'totalRevenue', 'dailyOrders'));
+            return view('auth.dashboard', compact('totalMenu', 'totalUser', 'totalOrder', 'totalRevenue', 'dailyOrders'));
         
         } else {
             //data pembeli

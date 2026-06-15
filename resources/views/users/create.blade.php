@@ -1,13 +1,13 @@
 @extends($layout ?? 'layouts.app')
-@section('title', '| Tambah Customer')
+@section('title', '| Tambah user')
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h4 class="mb-0 fw-bold">Tambah Customer</h4>
-        <small class="text-muted">Isi form untuk menambah customer baru</small>
+        <h4 class="mb-0 fw-bold">Tambah User</h4>
+        <small class="text-muted">Isi form untuk menambah User baru</small>
     </div>
-    <a href="{{ route('customers.index') }}" class="btn btn-secondary">
+    <a href="{{ route('users.index') }}" class="btn btn-secondary">
         <i class="bi bi-arrow-left"></i> Kembali
     </a>
 </div>
@@ -16,14 +16,14 @@
     <div class="col-md-7">
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
-                <form action="{{ route('customers.store') }}" method="POST">
+                <form action="{{ route('users.store') }}" method="POST">
                     @csrf
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nama <span class="text-danger">*</span></label>
                         <input type="text" name="name"
                                class="form-control @error('name') is-invalid @enderror"
-                               value="{{ old('name') }}" placeholder="Nama lengkap customer">
+                               value="{{ old('name') }}" placeholder="Nama lengkap user">
                         @error('name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -69,7 +69,7 @@
                         <button type="submit" class="btn btn-primary">
                             <i class="bi bi-save"></i> Simpan
                         </button>
-                        <a href="{{ route('customers.index') }}" class="btn btn-secondary">Batal</a>
+                        <a href="{{ route('users.index') }}" class="btn btn-secondary">Batal</a>
                     </div>
                 </form>
             </div>

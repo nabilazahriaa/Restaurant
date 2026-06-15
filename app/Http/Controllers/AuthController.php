@@ -67,14 +67,6 @@ class AuthController extends Controller
             'address'  => $request->address,
         ]);
 
-        // Otomatis bikin customer
-        \App\Models\User::create([
-            'name'    => $request->name,
-            'email'   => $request->email,
-            'phone'   => $request->phone,
-            'address' => $request->address,
-        ]);
-
         // Langsung login
         Auth::login($user);
         session(['role' => $user->role]);

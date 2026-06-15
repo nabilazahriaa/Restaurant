@@ -16,7 +16,7 @@ class Order extends Model
         'notes'
     ];
 
-    public function customer()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }

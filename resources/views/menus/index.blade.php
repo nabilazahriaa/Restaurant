@@ -1,7 +1,5 @@
 @extends($layout ?? 'layouts.app')
-
 @section('title', '| Menu')
-
 @section('content')
 
 <!-- Header Banner -->
@@ -11,18 +9,20 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <span class="badge bg-white text-success fw-semibold mb-2 px-3 py-2">
-                    🍽️ Restoran App
+                    🍽️ BilaBite App
                 </span>
                 <h2 class="text-white fw-bold mb-1">Daftar Menu</h2>
                 <p class="text-white opacity-75 mb-0">
                     {{ $menus->count() }} menu tersedia hari ini
                 </p>
             </div>
-            <a href="{{ route('menus.create') }}"
-               class="btn fw-semibold px-4 py-2 rounded-pill shadow"
-               style="background:white; color:#1a5c38">
-                <i class="bi bi-plus-circle me-2"></i> Tambah Menu
-            </a>
+            @if(auth()->user()->role === 'admin')
+                <a href="{{ route('menus.create') }}"
+                class="btn fw-semibold px-4 py-2 rounded-pill shadow"
+                style="background:white; color:#1a5c38">
+                    <i class="bi bi-plus-circle me-2"></i> Tambah Menu
+                </a>
+            @endif
         </div>
     </div>
 </div>
@@ -69,10 +69,12 @@
     <div class="text-center py-5">
         <i class="bi bi-inbox fs-1 text-muted d-block mb-3"></i>
         <h5 class="text-muted">Belum ada menu</h5>
-        <p class="text-muted small">Tambah menu pertamamu sekarang!</p>
-        <a href="{{ route('menus.create') }}" class="btn btn-success rounded-pill px-4">
-            <i class="bi bi-plus-circle me-2"></i> Tambah Menu
-        </a>
+        @if(auth()->user()->role === 'admin')
+            <p class="text-muted small">Tambah menu pertamamu sekarang!</p>
+            <a href="{{ route('menus.create') }}" class="btn btn-success rounded-pill px-4">
+                <i class="bi bi-plus-circle me-2"></i> Tambah Menu
+            </a>
+        @endif
     </div>
 @else
     <div class="row g-4">
@@ -138,6 +140,7 @@
                                               text-align:center">
                                         <i class="bi bi-cart-plus"></i>
                                     </a>
+                                    @if(auth()->user()->role == 'admin')
                                     <a href="{{ route('menus.edit', $menu->id) }}"
                                        class="btn btn-sm rounded-circle"
                                        style="background:#fff8e1;color:#f39c12;
@@ -157,6 +160,7 @@
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -204,6 +208,7 @@
                                       width:32px;height:32px;line-height:20px;text-align:center">
                                 <i class="bi bi-cart-plus" style="font-size:12px"></i>
                             </a>
+                            @if(auth()->user()->role == 'admin')
                             <a href="{{ route('menus.edit', $menu->id) }}"
                                class="btn btn-sm rounded-circle"
                                style="background:#fff8e1;color:#f39c12;
@@ -221,6 +226,7 @@
                                     <i class="bi bi-trash" style="font-size:12px"></i>
                                 </button>
                             </form>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -287,6 +293,7 @@
                                       width:32px;height:32px;line-height:20px;text-align:center">
                                 <i class="bi bi-cart-plus" style="font-size:12px"></i>
                             </a>
+                            @if(auth()->user()->role == 'admin')
                             <a href="{{ route('menus.edit', $menu->id) }}"
                                class="btn btn-sm rounded-circle"
                                style="background:#fff8e1;color:#f39c12;
@@ -304,6 +311,7 @@
                                     <i class="bi bi-trash" style="font-size:12px"></i>
                                 </button>
                             </form>
+                            @endif
                         </div>
                     </div>
                 </div>

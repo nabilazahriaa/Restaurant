@@ -1,7 +1,5 @@
 @extends($layout ?? 'layouts.app')
-
 @section('title', '| Tambah Menu')
-
 @section('content')
 
 <!-- Header -->

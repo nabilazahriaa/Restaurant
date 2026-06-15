@@ -76,10 +76,9 @@
                 <tr class="table-light">
                     <th>No</th>
                     <th>Kode Order</th>
-                    <th>Customer</th>
+                    <th>User</th>
                     <th>Total</th>
                     <th>Status</th>
-                    <th>Pembayaran</th>
                     <th>Payment Status</th>
                     <th>Payment Method</th>
                     <th>Aksi</th>
@@ -90,12 +89,12 @@
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td><span class="fw-semibold text-primary">{{ $order->order_code }}</span></td>
-                    <td>{{ $order->customer->name }}</td>
+                    <td>{{ $order->user->name }}</td>
                     <td class="fw-semibold">Rp{{ number_format($order->total_price, 0, ',', '.') }}</td>
                     <td>
                         <span class="badge
                             {{ $order->status == 'pending'   ? 'bg-warning text-dark' : '' }}
-                            {{ $order->status == 'completed'      ? 'bg-success'           : '' }}
+                            {{ $order->status == 'completed' ? 'bg-success'           : '' }}
                             {{ $order->status == 'cancelled' ? 'bg-danger'            : '' }}">
                             {{ ucfirst($order->status) }}
                         </span>

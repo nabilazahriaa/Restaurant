@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Restoran App</title>
+    <title>Register - BilaBite App</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <style>
@@ -38,7 +38,7 @@
 <div class="auth-card">
     <div class="auth-header">
         <i class="bi bi-shop fs-1 mb-2 d-block"></i>
-        <h4 class="mb-0 fw-bold">Restoran App</h4>
+        <h4 class="mb-0 fw-bold">BilaBite App</h4>
         <small class="opacity-75">Buat akun baru</small>
     </div>
     <div class="auth-body">

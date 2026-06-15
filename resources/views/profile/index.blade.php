@@ -1,7 +1,5 @@
 @extends($layout ?? 'layouts.app')
-
 @section('title', '| Profil Saya')
-
 @section('content')
 
 <div class="row">
@@ -13,7 +11,7 @@
                     <i class="bi bi-person-circle text-primary" style="font-size: 60px;"></i>
                 </div>
                 <h5 class="fw-bold">{{ $user->name }}</h5>
-                <p class="text-muted small">{{ $user->role == 'admin' ? '👑 Administrator' : '🍽️ Customer' }}</p>
+                <p class="text-muted small">{{ $user->role == 'admin' ? '👑 Administrator' : '🍽️ User' }}</p>
                 <hr>
                 <a href="{{ route('profile.edit') }}" class="btn btn-primary w-100 rounded-pill">
                     <i class="bi bi-pencil"></i> Edit Profil
